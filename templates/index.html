@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Income Prediction powered by Multiple Linear Regression — predict employee income from age and experience.">
+    <title>Income Predictor — ML Multiple Linear Regression</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ────── Animated Background Orbs ────── -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ────── Navbar ────── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🧠</span>
+            <span class="nav-title">IncomePredictor</span>
+        </div>
+        <div class="nav-links">
+            <a href="#predict" class="nav-link">Predict</a>
+            <a href="#stats" class="nav-link">Model Stats</a>
+            <a href="#about" class="nav-link">About</a>
+        </div>
+    </nav>
+
+    <!-- ────── Hero Section ────── -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Machine Learning • Regression</div>
+            <h1 class="hero-title">
+                Predict Employee<br>
+                <span class="gradient-text">Income</span> Instantly
+            </h1>
+            <p class="hero-subtitle">
+                Powered by Multiple Linear Regression trained on real employee data.
+                Enter age &amp; experience to get an accurate income estimate.
+            </p>
+            <a href="#predict" class="hero-cta">Try Prediction →</a>
+        </div>
+    </header>
+
+    <!-- ────── Prediction Section ────── -->
+    <section class="section" id="predict">
+        <h2 class="section-heading">Make a Prediction</h2>
+        <p class="section-sub">Enter employee details to predict their income.</p>
+
+        <div class="predict-grid">
+            <!-- Form Card -->
+            <div class="glass-card predict-card">
+                <form id="predict-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="age-input">Age</label>
+                        <input type="number" id="age-input" name="age" min="18" max="70"
+                               placeholder="e.g. 30" required>
+                        <span class="hint">Between 18 and 70</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exp-input">Years of Experience</label>
+                        <input type="number" id="exp-input" name="experience" min="0" max="50"
+                               placeholder="e.g. 5" required>
+                        <span class="hint">Between 0 and 50</span>
+                    </div>
+
+                    <button type="submit" class="btn-predict" id="predict-btn">
+                        <span class="btn-text">Predict Income</span>
+                        <span class="btn-loader" hidden>
+                            <span class="spinner"></span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Card -->
+            <div class="glass-card result-card" id="result-card">
+                <div class="result-placeholder" id="result-placeholder">
+                    <div class="placeholder-icon">💡</div>
+                    <p>Your prediction result will appear here.</p>
+                </div>
+                <div class="result-content" id="result-content" hidden>
+                    <div class="result-label">Estimated Income</div>
+                    <div class="result-value" id="result-value">$0</div>
+                    <div class="result-inputs" id="result-inputs"></div>
+                    <div class="result-bar-wrap">
+                        <div class="result-bar" id="result-bar"></div>
+                    </div>
+                    <div class="result-range">
+                        <span>$28k</span>
+                        <span>$57k</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── Model Stats Section ────── -->
+    <section class="section section-dark" id="stats">
+        <h2 class="section-heading">Model Performance</h2>
+        <p class="section-sub">Key metrics from the trained Multiple Linear Regression model.</p>
+
+        <div class="stats-grid" id="stats-grid">
+            <!-- Stats cards injected by JS -->
+            <div class="glass-card stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="stat-r2">—</div>
+                <div class="stat-label">R² Score</div>
+                <div class="stat-desc">Variance explained</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">📐</div>
+                <div class="stat-value" id="stat-rmse">—</div>
+                <div class="stat-label">RMSE</div>
+                <div class="stat-desc">Root Mean Square Error</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">👤</div>
+                <div class="stat-value" id="stat-age-coef">—</div>
+                <div class="stat-label">Age Coefficient</div>
+                <div class="stat-desc">Income change per year of age</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">💼</div>
+                <div class="stat-value" id="stat-exp-coef">—</div>
+                <div class="stat-label">Experience Coefficient</div>
+                <div class="stat-desc">Income change per year of experience</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">📌</div>
+                <div class="stat-value" id="stat-intercept">—</div>
+                <div class="stat-label">Intercept</div>
+                <div class="stat-desc">Base income constant</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">🧪</div>
+                <div class="stat-value" id="stat-samples">—</div>
+                <div class="stat-label">Training Samples</div>
+                <div class="stat-desc">Rows used for training</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── About Section ────── -->
+    <section class="section" id="about">
+        <h2 class="section-heading">About the Model</h2>
+        <p class="section-sub">How the prediction works under the hood.</p>
+
+        <div class="about-grid">
+            <div class="glass-card about-card">
+                <h3>📈 Multiple Linear Regression</h3>
+                <p>
+                    This model uses <strong>scikit-learn's LinearRegression</strong> to learn the relationship
+                    between two features (<em>age</em> and <em>experience</em>) and a target (<em>income</em>).
+                    The equation is:
+                </p>
+                <div class="equation-box">
+                    Income = β₀ + β₁ × Age + β₂ × Experience
+                </div>
+                <p>
+                    Where β₀ is the intercept, β₁ is the age coefficient, and β₂ is the experience coefficient.
+                </p>
+            </div>
+            <div class="glass-card about-card">
+                <h3>🗂️ Dataset</h3>
+                <p>
+                    The model is trained on a dataset of <strong>50 employee records</strong>
+                    containing age (23–59), experience (0–14 years), and annual income ($28k–$57k).
+                </p>
+                <p>
+                    Data is split 80/20 into training and test sets with a fixed random seed
+                    for reproducibility.
+                </p>
+            </div>
+            <div class="glass-card about-card">
+                <h3>☁️ Deployment</h3>
+                <p>
+                    This application is designed for deployment on <strong>AWS EC2</strong>
+                    using <strong>Gunicorn</strong> as the WSGI server and
+                    <strong>Nginx</strong> as a reverse proxy.
+                </p>
+                <p>
+                    The Flask backend trains the model on startup, keeping it in memory for
+                    low-latency predictions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── Footer ────── -->
+    <footer class="footer">
+        <p>Built with 🧠 scikit-learn &amp; Flask — Deployed on AWS EC2</p>
+        <p class="footer-small">Multiple Linear Regression Income Predictor &copy; 2026</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
