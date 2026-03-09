@@ -42,7 +42,7 @@ echo "⚙️ Configuring Gunicorn service..."
 sudo cp deploy/gunicorn.service /etc/systemd/system/mlr.service
 sudo systemctl daemon-reload
 sudo systemctl enable mlr
-sudo systemctl start mlr
+sudo systemctl restart mlr
 
 # 6. Configure Nginx
 echo "🌐 Configuring Nginx reverse proxy..."

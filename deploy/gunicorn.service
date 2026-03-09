@@ -7,7 +7,7 @@ User=ubuntu
 Group=www-data
 WorkingDirectory=/var/www/mlr
 Environment="PATH=/var/www/mlr/venv/bin"
-ExecStart=/var/www/mlr/venv/bin/gunicorn --workers 3 --bind unix:mlr.sock -m 007 wsgi:app
+ExecStart=/var/www/mlr/venv/bin/gunicorn --workers 3 --bind unix:mlr.sock -m 007 app:app
 
 [Install]
 WantedBy=multi-user.target
